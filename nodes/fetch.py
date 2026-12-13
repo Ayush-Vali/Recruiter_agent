@@ -38,7 +38,7 @@ def fetch_candidates(state: AgentState) -> AgentState:
 
     # Guarenteed json from apify
     run   = client.actor("harvestapi/linkedin-profile-search").call(run_input=run_input)
-    items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    items = list(client.dataset(run.default_dataset_id).iterate_items())
 
     state.raw_profiles = items  
     return state
