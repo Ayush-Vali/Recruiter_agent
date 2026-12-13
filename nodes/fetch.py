@@ -30,7 +30,7 @@ def fetch_candidates(state: AgentState) -> AgentState:
     run_input = {
         "profileScraperMode": "Full",
         "searchQuery": search_query,
-        "maxItems": 5,
+        "maxItems": 7,
         "locations": locations,
         "currentJobTitles": job_titles,
         "startPage": 1,
