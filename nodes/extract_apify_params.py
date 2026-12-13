@@ -1,4 +1,4 @@
-import json
+import json, os
 from models import AgentState
 from nodes.analysis import model,parse_model_output
 
@@ -25,27 +25,14 @@ Return only JSON:
 """
 
 def extract_apify_params(state: AgentState) -> AgentState:
+
     prompt = APIFY_EXTRACTION_PROMPT.format(jd=state.jd[:2500])
     response = model.invoke(prompt)
-
-    ## IF NEED TO SAVE AND USE FOR LATER
-    # content_sv = response.content.strip()
-    # # Save to a JSON file
-    # with open("extra/paramcontent.json", "w") as json_file:
-    #     json.dump(content_sv, json_file, indent=4)
-    # # Save to the specified file
-    # with open("extra/paramcontent.txt", "w") as file:
-    #     file.write(content_sv)
-        
-    
+    raw = response.content.strip()
 
 
-    # with open("extra/paramcontent.txt", "r") as f: # TEST
-    #     raw = f.read()   # TEST
     try:
-        # data =parse_model_output(raw)  # TEST
-        data =parse_model_output(response.content)
-        state.search_params = data
+        state.search_params = parse_model_output(raw)
     except Exception:
         # safe fallback
         state.search_params = {

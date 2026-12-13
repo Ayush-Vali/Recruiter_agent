@@ -1,6 +1,7 @@
 
 from pydantic import BaseModel, field_validator, Field
-from typing import List, Optional, Dict, Tuple
+from typing import List, Optional, Dict, Annotated
+import operator
 
 class Candidate(BaseModel):
     name: str
@@ -20,6 +21,7 @@ class Candidate(BaseModel):
 # fieldvalidator runs below code for 'about','location',etc if v=None, 0, []... and return "" for them
 
 class ScoreCard(BaseModel):
+    candidate : Candidate
     name: str
     linkedin_url: str = "" 
     region: str           # "saudi" | "india"
@@ -31,12 +33,12 @@ class ScoreCard(BaseModel):
 
 class AgentState(BaseModel):
     jd: str
-    region: str = ""
+    region: str = ""   # extracted by parse_jd
     jd_title: str = ""           # extracted by parse_jd
     jd_location_hint: str = ""   # "hyderabad" / "bangalore" / "india" / "riyadh"
     raw_profiles: List[dict] = []
     candidates: List[Candidate] = []
-    scored_candidates: List[ScoreCard] = []
+    scored_candidates: Annotated[List[ScoreCard], operator.add] = Field(default_factory=list)
     search_params: Optional[Dict] = None         # LLM-generated Apify params for generic mode
-    tag_rules: List[Dict] = Field(default_factory=list)   # ← NEW: dynamic rules for generic
+    tag_rules: List[Dict] = Field(default_factory=list)   # dynamic rules for generic
     mode: str = "specialized"                    # "specialized" or "generic"

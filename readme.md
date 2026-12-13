@@ -45,7 +45,7 @@ pip install flask pydantic apify-client langgraph langchain-huggingface python-d
 2. Create a `.env` file and configure:
 ```ini
 APIFY_TOKEN=your_apify_token_here
-HUGGINGFACEHUB_API_TOKEN=your_huggingface_token_here
+GROQ_API_KEY=your_groq_here
 ```
 
 ---

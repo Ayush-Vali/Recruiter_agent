@@ -3,5 +3,6 @@ python-dotenv
 langgraph
 pydantic
 langchain-huggingface
+langchain_groq
 apify-client
 gunicorn
