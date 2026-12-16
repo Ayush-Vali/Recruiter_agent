@@ -80,7 +80,7 @@ def index():
             )
         except Exception:
             app.logger.exception("graph failed")
-            return render_template("index.html", error="Something went wrong, please try again.", jd=jd)
+            return render_template("index.html", error=True, jd=jd)
          
         # graph.invoke returns a dict — pull what the template needs
         return render_template(
